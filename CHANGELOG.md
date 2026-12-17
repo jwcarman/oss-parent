@@ -6,6 +6,19 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Fixed
+
+- The license header check skips `src/main/resources` and `src/test/resources` in every module,
+  including modules the default build doesn't include (ones listed only in a profile), which the
+  root module checks itself.
+- The PIT comment named a `pitest` profile that doesn't exist.
+
+### Changed
+
+- Surefire and failsafe 3.7.0. A library with Jazzer fuzz tests keeps them below 3.6.0 (Jazzer
+  0.30.0 implements the old `ArgumentsProvider` SPI) by setting `surefire.plugin.version` and
+  `failsafe.plugin.version` to 3.5.6.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

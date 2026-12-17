@@ -77,8 +77,8 @@
         <clean.plugin.version>3.5.0</clean.plugin.version>
         <resources.plugin.version>3.5.0</resources.plugin.version>
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
-        <surefire.plugin.version>3.5.6</surefire.plugin.version>
-        <failsafe.plugin.version>3.5.6</failsafe.plugin.version>
+        <surefire.plugin.version>3.7.0</surefire.plugin.version>
+        <failsafe.plugin.version>3.7.0</failsafe.plugin.version>
         <dependency.plugin.version>3.11.0</dependency.plugin.version>
         <jar.plugin.version>3.5.1</jar.plugin.version>
         <install.plugin.version>3.2.0</install.plugin.version>
@@ -253,8 +253,8 @@ limitations under the License.]]></inlineHeader>
                                 <excludes>
                                     <exclude>**/README</exclude>
                                     <exclude>**/README.md</exclude>
-                                    <exclude>src/test/resources/**</exclude>
-                                    <exclude>src/main/resources/**</exclude>
+                                    <exclude>**/src/test/resources/**</exclude>
+                                    <exclude>**/src/main/resources/**</exclude>
                                     <exclude>LICENSE</exclude>
                                     <exclude>.github/**</exclude>
                                     <exclude>**/*.txt</exclude>
@@ -281,7 +281,7 @@ limitations under the License.]]></inlineHeader>
                         </java>
                     </configuration>
                 </plugin>
-                <!-- Mutation testing: mvn -Ppitest test-compile org.pitest:pitest-maven:mutationCoverage -->
+                <!-- Mutation testing (no profile): ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -->
                 <plugin>
                     <groupId>org.pitest</groupId>
                     <artifactId>pitest-maven</artifactId>
