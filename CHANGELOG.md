@@ -15,6 +15,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
+- The license header check skips `.claude/`, `.worktrees/` and `specs/` at the repository root:
+  agent settings and hooks, git worktrees, and Ralph's specs.
 - Arcmutate's git plugin: `-DextraFeatures='+GIT(from[origin/main])'` mutates only the code a branch
   changed, and the shared mutation workflow uses it to annotate pull requests.
 - `com.arcmutate:pitest-github-maven-plugin` in plugin management, so the workflow's PR report
