@@ -265,6 +265,10 @@ limitations under the License.]]></inlineHeader>
                                     <exclude>docs/**</exclude>
                                     <exclude>site/**</exclude>
                                     <exclude>.superpowers/**</exclude>
+                                    <!-- agent and tooling folders: Claude's settings and hooks, git worktrees, Ralph's specs -->
+                                    <exclude>.claude/**</exclude>
+                                    <exclude>.worktrees/**</exclude>
+                                    <exclude>specs/**</exclude>
                                     <exclude>**/build.log</exclude>
                                 </excludes>
                             </licenseSet>
