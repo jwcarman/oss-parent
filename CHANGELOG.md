@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
 ### Changed
 
 - Mutation testing uses [Arcmutate](https://www.arcmutate.com) in place of PIT's own history
@@ -48,6 +50,7 @@ All notable changes to this project are documented in this file. The format is b
 - `java.release`: the Java release a library compiles for, required.
 - Integration tests for single-module and multi-module libraries.
 
-[Unreleased]: https://github.com/jwcarman/oss-parent/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/jwcarman/oss-parent/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.2.0
 [1.1.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.1.0
 [1.0.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.0.0
