@@ -29,14 +29,19 @@ A library sets `java.release` (the build stops without it) and its own `url` and
 | Every build | `-Xlint:all -Werror`, Spotless (google-java-format) check, failsafe for `*IT` tests, pinned versions of every plugin |
 | `-Pci` | JaCoCo coverage, `dependency:analyze` (fails on warnings), enforcer dependency hygiene, license header check |
 | `-Prelease` | sources, javadoc, CycloneDX SBOM, GPG signatures, Central publishing (used by the shared publish workflow) |
-| `pitest-maven` | PIT with STRONGER mutators and incremental history in `~/.pitest-history/<groupId>/<artifactId>.bin` |
+| `pitest-maven` | PIT with STRONGER mutators and [Arcmutate](https://www.arcmutate.com): incremental history in `~/.pitest-history/<groupId>/<artifactId>.txt`, and `+GIT` to mutate only changed code |
 
 ```bash
 ./mvnw -Pci verify                    # what CI runs
 ./mvnw spotless:apply                 # format
 ./mvnw license:format                 # add license headers
 ./mvnw test-compile org.pitest:pitest-maven:mutationCoverage   # mutation testing
+./mvnw test-compile org.pitest:pitest-maven:mutationCoverage -DextraFeatures='+GIT(from[origin/main])'   # only what this branch changed
 ```
+
+Arcmutate needs its licence, `arcmutate-licence.txt`, at the root of the library's git repo; without
+it every PIT run fails with "No licence found". The licence covers packages under `org.jwcarman`,
+and `oss-sync` keeps a copy in every library.
 
 A library on `spring-boot-starter-parent` switches to this parent and imports
 `org.springframework.boot:spring-boot-dependencies` as a BOM in `dependencyManagement`.
