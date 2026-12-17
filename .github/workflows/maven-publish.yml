@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   publish:
-    uses: jwcarman/.github/.github/workflows/maven-publish.yml@d433e811ffac8e74c4e21d2fc934804587735a28 # 1.0.0
+    uses: jwcarman/.github/.github/workflows/maven-publish.yml@57d69bc4f871ddee3d55ad7588f1dfe17b11c23f # 1.0.1
     permissions:
       contents: write
       id-token: write
