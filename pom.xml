@@ -338,6 +338,13 @@ limitations under the License.]]></inlineHeader>
                         </outputFormats>
                     </configuration>
                 </plugin>
+                <!-- Reports a +GIT,+gitci run on its pull request (the shared mutation workflow runs
+                     com.arcmutate:pitest-github-maven-plugin:github) -->
+                <plugin>
+                    <groupId>com.arcmutate</groupId>
+                    <artifactId>pitest-github-maven-plugin</artifactId>
+                    <version>${arcmutate.git.version}</version>
+                </plugin>
             </plugins>
         </pluginManagement>
 
