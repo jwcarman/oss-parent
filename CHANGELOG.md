@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Fixed
 
 - The license header check skips `src/main/resources` and `src/test/resources` in every module,
@@ -30,5 +32,6 @@ All notable changes to this project are documented in this file. The format is b
 - `java.release`: the Java release a library compiles for, required.
 - Integration tests for single-module and multi-module libraries.
 
-[Unreleased]: https://github.com/jwcarman/oss-parent/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/jwcarman/oss-parent/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.1.0
 [1.0.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.0.0
