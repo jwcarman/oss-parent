@@ -17,6 +17,8 @@ All notable changes to this project are documented in this file. The format is b
 
 - Arcmutate's git plugin: `-DextraFeatures='+GIT(from[origin/main])'` mutates only the code a branch
   changed, and the shared mutation workflow uses it to annotate pull requests.
+- `com.arcmutate:pitest-github-maven-plugin` in plugin management, so the workflow's PR report
+  runs a known version.
 
 ## [1.1.0] - 2026-12-17
 
