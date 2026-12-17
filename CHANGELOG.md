@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- Mutation testing uses [Arcmutate](https://www.arcmutate.com) in place of PIT's own history
+  plugin. History is now a text file, `~/.pitest-history/<groupId>/<artifactId>.txt`; an old `.bin`
+  history is ignored, so the first run after upgrading is a full one. A library needs
+  `arcmutate-licence.txt` at its git root, or PIT fails with "No licence found".
+
+### Added
+
+- Arcmutate's git plugin: `-DextraFeatures='+GIT(from[origin/main])'` mutates only the code a branch
+  changed, and the shared mutation workflow uses it to annotate pull requests.
+
 ## [1.1.0] - 2026-12-17
 
 ### Fixed

@@ -14,11 +14,12 @@
  * limitations under the License.
  */
 
-def history = new File(basedir, 'target/history/org.jwcarman.it/it-pitest-history.bin')
-assert history.isFile() : "PIT wrote no history to ${history}"
-assert history.length() > 0 : 'the history file is empty'
+def history = new File(basedir, 'target/history/org.jwcarman.it/it-pitest-history.txt')
+assert history.isFile() : "Arcmutate wrote no history to ${history}"
+assert history.text.contains('org.jwcarman.it.pitest.Numbers') : 'the history does not name the mutated class'
 def log = new File(basedir, 'build.log').text
-assert log.contains('Incremental analysis reduced number of mutations by 0') : 'the first run should have found no history'
-assert (log =~ /Incremental analysis reduced number of mutations by [1-9]/).find() : 'the second run did not reuse the first run\'s history'
+assert log.contains('Found plugin : Arcmutate history') : 'Arcmutate\'s history plugin is not on the pitest classpath'
+assert log.contains('Found plugin : Arcmutate Git Licence Check') : 'Arcmutate\'s git plugin is not on the pitest classpath'
+assert log.contains('0 new or modified classes compared to supplied history file') : 'the second run did not reuse the first run\'s history'
 
 true

@@ -68,8 +68,8 @@
         <!-- Overridden by jacoco:prepare-agent when the ci profile is active -->
         <jacocoArgLine/>
 
-        <!-- Where PIT keeps each module's history: outside target/ so mvn clean keeps it, and
-             keyed by groupId and artifactId only, so a version bump keeps it too. CI restores
+        <!-- Where Arcmutate keeps each module's history: outside target/ so mvn clean keeps it,
+             and keyed by groupId and artifactId only, so a version bump keeps it too. CI restores
              this directory before a run and saves it after. -->
         <pitest.history.dir>${user.home}/.pitest-history</pitest.history.dir>
 
@@ -98,7 +98,8 @@
         <invoker.plugin.version>3.9.1</invoker.plugin.version>
         <pitest.version>1.31.0</pitest.version>
         <pitest.junit5.version>1.2.3</pitest.junit5.version>
-        <pitest.history.version>0.0.1</pitest.history.version>
+        <arcmutate.base.version>1.7.3</arcmutate.base.version>
+        <arcmutate.git.version>2.4.1</arcmutate.git.version>
         <pit.dashboard.reporter.version>0.3.23</pit.dashboard.reporter.version>
     </properties>
 
@@ -253,6 +254,7 @@ limitations under the License.]]></inlineHeader>
                                 <excludes>
                                     <exclude>**/README</exclude>
                                     <exclude>**/README.md</exclude>
+                                    <exclude>**/arcmutate-licence.txt</exclude>
                                     <exclude>**/src/test/resources/**</exclude>
                                     <exclude>**/src/main/resources/**</exclude>
                                     <exclude>LICENSE</exclude>
@@ -292,11 +294,17 @@ limitations under the License.]]></inlineHeader>
                             <artifactId>pitest-junit5-plugin</artifactId>
                             <version>${pitest.junit5.version}</version>
                         </dependency>
-                        <!-- Incremental analysis: since PIT 1.23 history needs a history plugin -->
+                        <!-- Arcmutate (licensed; arcmutate-licence.txt at the repo root):
+                             incremental history, and +GIT to mutate only changed code -->
                         <dependency>
-                            <groupId>org.pitest</groupId>
-                            <artifactId>pitest-history-plugin</artifactId>
-                            <version>${pitest.history.version}</version>
+                            <groupId>com.arcmutate</groupId>
+                            <artifactId>base</artifactId>
+                            <version>${arcmutate.base.version}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>com.arcmutate</groupId>
+                            <artifactId>pitest-git-plugin</artifactId>
+                            <version>${arcmutate.git.version}</version>
                         </dependency>
                         <!-- Publishes the score for the README badge with -DoutputFormats=...,stryker-dashboard -->
                         <dependency>
@@ -319,10 +327,11 @@ limitations under the License.]]></inlineHeader>
                         <threads>4</threads>
                         <timestampedReports>false</timestampedReports>
                         <failWhenNoMutations>false</failWhenNoMutations>
-                        <!-- Not withHistory: with it on, PIT ignores the two file locations and
-                             keeps history in the temp directory, keyed by version. -->
-                        <historyInputFile>${pitest.history.dir}/${project.groupId}/${project.artifactId}.bin</historyInputFile>
-                        <historyOutputFile>${pitest.history.dir}/${project.groupId}/${project.artifactId}.bin</historyOutputFile>
+                        <features>
+                            <feature>+arcmutate_history</feature>
+                        </features>
+                        <historyInputFile>${pitest.history.dir}/${project.groupId}/${project.artifactId}.txt</historyInputFile>
+                        <historyOutputFile>${pitest.history.dir}/${project.groupId}/${project.artifactId}.txt</historyOutputFile>
                         <outputFormats>
                             <format>HTML</format>
                             <format>XML</format>
