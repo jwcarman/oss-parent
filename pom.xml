@@ -98,7 +98,7 @@
         <invoker.plugin.version>3.9.1</invoker.plugin.version>
         <pitest.version>1.31.0</pitest.version>
         <pitest.junit5.version>1.2.3</pitest.junit5.version>
-        <arcmutate.base.version>1.7.3</arcmutate.base.version>
+        <arcmutate.base.version>1.8.0</arcmutate.base.version>
         <arcmutate.git.version>2.4.1</arcmutate.git.version>
         <pit.dashboard.reporter.version>0.3.23</pit.dashboard.reporter.version>
     </properties>
