@@ -95,7 +95,7 @@
         <versions.plugin.version>2.26.0</versions.plugin.version>
         <flatten.plugin.version>1.10.1</flatten.plugin.version>
         <spotless.version>3.12.0</spotless.version>
-        <invoker.plugin.version>3.9.1</invoker.plugin.version>
+        <invoker.plugin.version>3.10.1</invoker.plugin.version>
         <pitest.version>1.31.0</pitest.version>
         <pitest.junit5.version>1.2.3</pitest.junit5.version>
         <arcmutate.base.version>1.7.3</arcmutate.base.version>
