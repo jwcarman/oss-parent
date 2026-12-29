@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+### Changed
+
+- PIT 1.31.1 and Arcmutate 1.8.0.
+- Source plugin 3.5.0 and enforcer plugin 3.8.0.
+
 ## [1.2.0] - 2026-12-17
 
 ### Changed
@@ -50,7 +57,8 @@ All notable changes to this project are documented in this file. The format is b
 - `java.release`: the Java release a library compiles for, required.
 - Integration tests for single-module and multi-module libraries.
 
-[Unreleased]: https://github.com/jwcarman/oss-parent/compare/1.2.0...HEAD
+[Unreleased]: https://github.com/jwcarman/oss-parent/compare/1.3.0...HEAD
+[1.3.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.3.0
 [1.2.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.2.0
 [1.1.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.1.0
 [1.0.0]: https://github.com/jwcarman/oss-parent/releases/tag/1.0.0

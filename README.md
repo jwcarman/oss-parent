@@ -12,7 +12,7 @@ build's checks and the release setup live here once instead of in every library.
 <parent>
     <groupId>org.jwcarman</groupId>
     <artifactId>oss-parent</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
 </parent>
 
 <properties>
