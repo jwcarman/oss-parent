@@ -30,7 +30,7 @@ permissions:
 jobs:
   # The shared CI build; branch protection requires "build / build".
   build:
-    uses: jwcarman/.github/.github/workflows/maven-ci.yml@df372d50034818733714ab7ca37791b3958686ce # 1.5.0
+    uses: jwcarman/.github/.github/workflows/maven-ci.yml@7ccc1f56e4b41b4fc8e5a88e4cc1168005570dcb # 1.5.1
     permissions:
       contents: read
       # the shared workflow asks for an OIDC token for SonarQube Cloud
@@ -43,7 +43,7 @@ jobs:
   # Publishes main's -SNAPSHOT to Maven Central's snapshot repository once the build has passed.
   snapshot:
     needs: build
-    uses: jwcarman/.github/.github/workflows/maven-snapshot.yml@df372d50034818733714ab7ca37791b3958686ce # 1.5.0
+    uses: jwcarman/.github/.github/workflows/maven-snapshot.yml@7ccc1f56e4b41b4fc8e5a88e4cc1168005570dcb # 1.5.1
     permissions:
       contents: read
     secrets: inherit
