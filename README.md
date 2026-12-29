@@ -51,3 +51,9 @@ A library on `spring-boot-starter-parent` switches to this parent and imports
 `./mvnw -Prun-its verify` builds each project under `src/it` against it: a single-module and a
 multi-module library through `-Pci,release`, a library that forgot `java.release`, and two PIT
 runs that must reuse history.
+
+## Acknowledgements
+
+Mutation testing runs on [PIT](https://pitest.org) with [Arcmutate](https://www.arcmutate.com),
+which reports surviving mutants on every pull request. Arcmutate provides oss-parent's licence free
+of charge. Thank you.
